@@ -608,32 +608,35 @@
   .ss-feed{height:auto}
 }
 
-/* ── Hero corner: the detective fox reads code (HeroCode.tsx), desktop only ─────────── */
-.hc{position:absolute;right:0;top:clamp(76px,11vh,130px);z-index:1;width:clamp(320px,26.5vw,450px);pointer-events:none}
-.hc-win{position:relative;border-radius:18px;overflow:hidden;background:rgba(31,23,18,.95);color:#F3EEE4;box-shadow:0 40px 70px -24px rgba(31,23,18,.5),inset 0 0 0 1px rgba(243,238,228,.08);transform:perspective(1400px) rotateY(-12deg) rotateX(5deg);transform-origin:100% 50%;animation:hcfloat 7s ease-in-out infinite}
-.hc-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid rgba(243,238,228,.08);font:500 11px/1 'JetBrains Mono',monospace;color:rgba(243,238,228,.55)}
-.hc-bar i{width:9px;height:9px;border-radius:50%;background:#EF4335}
-.hc-bar i:nth-child(2){background:#F2B33D} .hc-bar i:nth-child(3){background:#3BD16F}
-.hc-bar span{margin-left:8px}
-.hc-bar em{margin-left:auto;font-style:normal;padding:4px 8px;border-radius:999px;background:rgba(243,238,228,.08);transition:background .4s,color .4s}
-.hc.is-done .hc-bar em{background:#D4E43A;color:#1F1712}
-.hc-code{margin:0;padding:12px 14px 14px;font:500 clamp(10.5px,.82vw,13.5px)/1.75 'JetBrains Mono',monospace;white-space:pre;font-variant-ligatures:none}
-.hc-line{min-height:1.75em}
-.hc-ln{display:inline-block;width:2em;color:rgba(243,238,228,.25);user-select:none}
-.hc-c{color:rgba(243,238,228,.42);font-style:italic}
-.hc-k{color:#C995FB} .hc-f{color:#D4E43A} .hc-s{color:#9BE7B0} .hc-t{color:#FFB38A} .hc-p{color:#F3EEE4}
-.hc-cur{display:inline-block;width:.55em;height:1.15em;margin-left:1px;vertical-align:-.2em;background:#B86CF9;animation:hcblink 1s steps(1) infinite}
-.hc-ok{display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid rgba(243,238,228,.08);font:500 11.5px/1.2 'JetBrains Mono',monospace;color:rgba(243,238,228,.45);transition:color .4s,background .4s}
-.hc-ok b{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:rgba(243,238,228,.1);font-size:11px;transition:background .4s,color .4s}
-.hc.is-done .hc-ok{color:#F3EEE4;background:rgba(212,228,58,.08)}
-.hc.is-done .hc-ok b{background:#D4E43A;color:#1F1712}
-.hc-fox{position:absolute;left:12%;top:calc(100% - 16px);width:50%;height:auto;filter:drop-shadow(0 20px 26px rgba(31,23,18,.22));transform-origin:40% 100%;animation:hcpeer 4.5s ease-in-out infinite}
-.hc-chip{position:absolute;left:58%;top:calc(100% + 78px);display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#FAF7F1;box-shadow:0 10px 26px rgba(31,23,18,.14),inset 0 0 0 1px rgba(31,23,18,.08);font-size:13px;font-weight:600;white-space:nowrap;transition:background .4s}
-.hc-chip span{width:8px;height:8px;border-radius:50%;background:#B86CF9;animation:sspulse 1.2s ease-in-out infinite}
-.hc.is-done .hc-chip{background:#D4E43A}
-.hc.is-done .hc-chip span{background:#1F1712;animation:none}
-@keyframes hcfloat{0%,100%{transform:perspective(1400px) rotateY(-12deg) rotateX(5deg) translateY(0)}50%{transform:perspective(1400px) rotateY(-9deg) rotateX(4deg) translateY(-10px)}}
-@keyframes hcblink{50%{opacity:0}}
-@keyframes hcpeer{0%,100%{transform:rotate(-2deg) translateX(0)}50%{transform:rotate(2deg) translateX(6px)}}
-@media (max-width:1099px){.hc{display:none}}
-@media (prefers-reduced-motion:reduce){.hc-win,.hc-fox,.hc-cur,.hc-chip span{animation:none}}
+/* ── Hero corner: the megaphone fox and the customers it brings (HeroShout.tsx), desktop only ── */
+.hv{position:absolute;right:min(0px,calc((1440px - 100vw) / 2 + 48px));top:clamp(40px,5.2vw,86px);z-index:1;width:min(33vw,470px);aspect-ratio:1/1.04;container-type:inline-size;pointer-events:none}
+.hv-shadow{position:absolute;left:47cqw;bottom:-1.5cqw;width:30cqw;height:5cqw;border-radius:50%;background:radial-gradient(closest-side,rgba(31,23,18,.24),transparent)}
+.hv-fox{position:absolute;left:30cqw;bottom:0;width:66cqw;transform-origin:46% 97%}
+.hv-fox img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 24px rgba(31,23,18,.18))}
+.hv-fox[data-beat="0"]{animation:hvShoutA 1.2s cubic-bezier(.3,.7,.3,1)}
+.hv-fox[data-beat="1"]{animation:hvShoutB 1.2s cubic-bezier(.3,.7,.3,1)}
+.hv-waves{position:absolute;left:69%;top:0;width:22%;aspect-ratio:1;transform:rotate(-38deg)}
+.hv-waves i{position:absolute;inset:0;border-radius:50%;border:3px solid transparent;border-right-color:#B86CF9;opacity:0}
+.hv-fox[data-beat="0"] .hv-waves i{animation:hvWaveA 1.1s ease-out backwards}
+.hv-fox[data-beat="1"] .hv-waves i{animation:hvWaveB 1.1s ease-out backwards}
+.hv-waves i:nth-child(2){animation-delay:.14s!important}
+.hv-waves i:nth-child(3){animation-delay:.28s!important}
+.hv-chip{position:absolute;left:0;top:0;width:66cqw;display:flex;align-items:center;gap:clamp(9px,2.6cqw,12px);padding:10px 14px 10px 10px;border-radius:18px;background:rgba(250,247,241,.95);box-shadow:0 20px 40px -20px rgba(31,23,18,.45),0 0 0 1px rgba(31,23,18,.06);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--k,1));opacity:var(--o,1);transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s ease;animation:hvPop .95s cubic-bezier(.2,1.25,.35,1) backwards}
+.hv-chip[data-age="0"]{--x:33cqw;--y:22cqw;--r:-2.5deg}
+.hv-chip[data-age="1"]{--x:9cqw;--y:8.5cqw;--r:2deg}
+.hv-chip[data-age="2"]{--x:28cqw;--y:-4.5cqw;--r:-1deg;--o:.8}
+.hv-chip[data-age="3"]{--x:11cqw;--y:-17cqw;--r:1.5deg;--o:.35;--k:.94}
+.hv-chip[data-age="4"]{--x:24cqw;--y:-28cqw;--r:0deg;--o:0;--k:.86}
+.hv-ic{flex:none;width:clamp(32px,8cqw,38px);height:clamp(32px,8cqw,38px);border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--fg);box-shadow:inset 0 0 0 1px rgba(31,23,18,.1)}
+.hv-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.hv-tx b{font:700 clamp(12.5px,3cqw,14px)/1.15 Inter,sans-serif;letter-spacing:-.01em;color:#1F1712;white-space:nowrap}
+.hv-tx small{font:500 clamp(11.5px,2.66cqw,12.5px)/1.2 Inter,sans-serif;color:#5E5249;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hv-chip em{margin-left:auto;align-self:flex-start;font:500 10px/1 'JetBrains Mono',monospace;font-style:normal;letter-spacing:.04em;color:#8A7E73}
+@keyframes hvPop{from{transform:translate(70cqw,42cqw) rotate(16deg) scale(.12);opacity:0}}
+@keyframes hvShoutA{0%,100%{transform:none}18%{transform:rotate(-3deg) translateY(-1.5%)}48%{transform:rotate(1deg)}}
+@keyframes hvShoutB{0%,100%{transform:none}18%{transform:rotate(-3deg) translateY(-1.5%)}48%{transform:rotate(1deg)}}
+@keyframes hvWaveA{from{transform:scale(.35);opacity:1}to{transform:scale(1.35);opacity:0}}
+@keyframes hvWaveB{from{transform:scale(.35);opacity:1}to{transform:scale(1.35);opacity:0}}
+@container (max-width:420px){.hv-chip em{display:none}}
+@media (max-width:1099px){.hv{display:none}}
+@media (prefers-reduced-motion:reduce){.hv-fox,.hv-waves i,.hv-chip{animation:none!important}}

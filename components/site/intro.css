@@ -1,0 +1,86 @@
+/* Opening titles (IntroCurtain.tsx). Timed entirely in CSS so it plays from the first paint.
+   Timeline (ms): 0–1000 the four arms spin in and lock · 780 streak, flash, ring and punch ·
+   900–1620 the mark slides left as "Foxmen" rises · 1700 the dark window lifts, 1830 the purple
+   layer follows · 2700 gone. LIFT and END in the component must match. */
+.fxi{position:fixed;inset:0;z-index:300;pointer-events:none;
+  --g:clamp(18px,3vw,40px);--m:clamp(54px,8vw,118px);--s:calc(var(--m) * .94);--gap:calc(var(--m) * .26);--w:calc(var(--s) * 3.52);
+  --eo:cubic-bezier(.16,1,.3,1);--eio:cubic-bezier(.76,0,.24,1)}
+.fxi-under,.fxi-win{position:absolute;inset:0;pointer-events:auto;will-change:transform}
+.fxi-under{background:#B86CF9;animation:fxiLift 850ms var(--eio) 1830ms both}
+.fxi-win{background:#1F1712;animation:fxiLift 900ms var(--eio) 1700ms both}
+/* The trailing edge bows down as each layer lifts, like a sheet pulled up fast. */
+.fxi-under::after,.fxi-win::after{content:"";position:absolute;left:-12%;right:-12%;top:calc(100% - 1px);height:26vh;border-radius:0 0 50% 50%/0 0 100% 100%;transform-origin:50% 0;transform:scaleY(0)}
+.fxi-win::after{background:#1F1712;animation:fxiDrip 900ms var(--eio) 1700ms both}
+.fxi-under::after{background:#B86CF9;animation:fxiDrip 850ms var(--eio) 1830ms both}
+
+.fxi-glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(184,108,249,.30),rgba(184,108,249,.08) 26vmin,transparent 52vmin);opacity:0;animation:fxiGlow 1700ms ease 480ms both}
+.fxi-grain{position:absolute;inset:0;opacity:.09;mix-blend-mode:screen;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:fxiGrain .5s steps(3) infinite}
+
+/* Viewfinder corners */
+.fxi-corners i{position:absolute;width:24px;height:24px;border:0 solid rgba(243,238,228,.38);animation:fxiCorner 800ms var(--eo) 120ms both}
+.fxi-corners i:nth-child(1){left:var(--g);top:var(--g);border-left-width:1.5px;border-top-width:1.5px;transform-origin:0 0}
+.fxi-corners i:nth-child(2){right:var(--g);top:var(--g);border-right-width:1.5px;border-top-width:1.5px;transform-origin:100% 0}
+.fxi-corners i:nth-child(3){left:var(--g);bottom:var(--g);border-left-width:1.5px;border-bottom-width:1.5px;transform-origin:0 100%}
+.fxi-corners i:nth-child(4){right:var(--g);bottom:var(--g);border-right-width:1.5px;border-bottom-width:1.5px;transform-origin:100% 100%}
+
+/* Anamorphic light streak through the mark at the moment it locks */
+.fxi-streak{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:linear-gradient(90deg,transparent 4%,rgba(184,108,249,.85) 36%,#fff 50%,rgba(184,108,249,.85) 64%,transparent 96%);box-shadow:0 0 18px 2px rgba(184,108,249,.45);transform:scaleX(0);opacity:0;animation:fxiStreak 1100ms var(--eo) 770ms both}
+
+.fxi-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;animation:fxiAway 760ms cubic-bezier(.55,0,.75,.2) 1700ms both}
+.fxi-lock{display:flex;align-items:center;gap:var(--gap)}
+.fxi-mark{position:relative;flex:none;width:var(--m);height:var(--m);translate:calc((var(--gap) + var(--w)) / 2) 0;animation:fxiSlide 720ms cubic-bezier(.7,0,.2,1) 900ms both,fxiPunch 460ms ease-out 790ms both}
+.fxi-arm{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:#B86CF9;stroke:#1F1712;stroke-width:1.6;stroke-linejoin:round;opacity:0;animation:fxiArm 860ms cubic-bezier(.42,.05,.12,1) calc(30ms + var(--i) * 60ms) both}
+.fxi-ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(184,108,249,.95);opacity:0;animation:fxiRing 1000ms var(--eo) 810ms both}
+.fxi-flash{position:absolute;inset:-70%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(184,108,249,.35) 38%,transparent 72%);opacity:0;animation:fxiFlash 700ms ease-out 780ms both}
+
+.fxi-word{position:relative;width:var(--w)}
+.fxi-name{display:flex;overflow:hidden;font:800 var(--s)/1 Inter,sans-serif;letter-spacing:-.065em;color:#F3EEE4;padding:0 .14em .06em 0;margin-bottom:-.06em}
+.fxi-name b{display:block;font-weight:inherit;transform:translateY(108%);animation:fxiRise 760ms var(--eo) calc(980ms + var(--i) * 42ms) both}
+.fxi-sub{position:absolute;left:.12em;top:calc(100% + var(--s) * .16);font:500 max(10px,calc(var(--s) * .17))/1 'JetBrains Mono',monospace;letter-spacing:.62em;text-transform:uppercase;color:#B86CF9;white-space:nowrap;opacity:0;animation:fxiSub 1000ms var(--eo) 1220ms both}
+
+.fxi-hud{position:absolute;left:var(--g);right:var(--g);bottom:calc(var(--g) + 16px);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,238,228,.5);animation:fxiFade 700ms ease 260ms both}
+.fxi-count{color:#F3EEE4;font-size:12px;letter-spacing:.08em;counter-reset:fxn var(--fxn);animation:fxiCount 1450ms cubic-bezier(.5,0,.2,1) 120ms both}
+.fxi-count::after{content:counter(fxn,decimal-leading-zero) "%"}
+.fxi-bar{position:absolute;left:var(--g);right:var(--g);bottom:var(--g);height:1px;background:rgba(243,238,228,.14)}
+.fxi-bar::after{content:"";position:absolute;inset:0;background:#B86CF9;transform-origin:0 50%;transform:scaleX(0);animation:fxiBar 1450ms cubic-bezier(.5,0,.2,1) 120ms both}
+
+@property --fxn{syntax:"<integer>";inherits:false;initial-value:0}
+@keyframes fxiCount{to{--fxn:100}}
+@keyframes fxiBar{to{transform:scaleX(1)}}
+@keyframes fxiFade{from{opacity:0}to{opacity:1}}
+@keyframes fxiLift{from{transform:translateY(0)}to{transform:translateY(-100%)}}
+@keyframes fxiDrip{0%{transform:scaleY(0)}45%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+@keyframes fxiGlow{0%{opacity:0}35%{opacity:1}100%{opacity:.6}}
+@keyframes fxiGrain{0%{background-position:0 0}33%{background-position:-44px 28px}66%{background-position:31px -52px}100%{background-position:0 0}}
+@keyframes fxiCorner{from{opacity:0;transform:scale(2.2)}to{opacity:1;transform:none}}
+@keyframes fxiStreak{0%{transform:scaleX(0);opacity:0}14%{opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes fxiAway{to{transform:translateY(-16vh) scale(.92);opacity:0}}
+@keyframes fxiSlide{to{translate:0 0}}
+@keyframes fxiPunch{0%{scale:1}35%{scale:1.12}100%{scale:1}}
+@keyframes fxiArm{0%{transform:rotate(-240deg) scale(5.2);opacity:0;filter:blur(10px)}45%{opacity:1}100%{transform:none;opacity:1;filter:blur(0)}}
+@keyframes fxiRing{0%{transform:scale(.7);opacity:0}1%{opacity:.95}100%{transform:scale(3.4);opacity:0}}
+@keyframes fxiFlash{0%{opacity:0;transform:scale(.4)}22%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+@keyframes fxiRise{to{transform:none}}
+@keyframes fxiSub{from{opacity:0;letter-spacing:1.3em}to{opacity:1;letter-spacing:.62em}}
+
+/* Page-change curtain (SiteChrome): same language, shorter. data-phase="in" while it rises over the
+   old page, "out" while it lifts off the new one. */
+.fxc{--eio:cubic-bezier(.76,0,.24,1)}
+.fxc::before,.fxc::after{content:"";position:absolute;left:-12%;right:-12%;height:22vh;background:#1F1712;transform:scaleY(0)}
+.fxc::before{bottom:calc(100% - 1px);border-radius:50% 50% 0 0/100% 100% 0 0;transform-origin:50% 100%}
+.fxc::after{top:calc(100% - 1px);border-radius:0 0 50% 50%/0 0 100% 100%;transform-origin:50% 0}
+.fxc[data-phase="in"]::before{animation:fxiDrip 600ms var(--eio) both}
+.fxc[data-phase="out"]::after{animation:fxiDrip 700ms var(--eio) both}
+.fxc-glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(184,108,249,.22),transparent 45vmin);opacity:0;transition:opacity .5s ease}
+.fxc[data-phase="in"] .fxc-glow{opacity:1}
+.fxc-mark{position:relative;flex:none;width:clamp(44px,5.6vw,78px);height:clamp(44px,5.6vw,78px)}
+.fxc-arm{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:#B86CF9;stroke:#1F1712;stroke-width:1.6;stroke-linejoin:round}
+.fxc[data-phase="in"] .fxc-arm{animation:fxcArm 760ms cubic-bezier(.3,.7,.1,1) calc(120ms + var(--i) * 50ms) both}
+.fxc-label{overflow:hidden;padding:0 .1em .08em 0;margin-bottom:-.08em;color:#F3EEE4;font-size:clamp(40px,7vw,96px);font-weight:800;letter-spacing:-.062em;line-height:1.05;white-space:nowrap}
+.fxc-label span{display:block}
+.fxc[data-phase="in"] .fxc-label span{animation:fxcRise 760ms cubic-bezier(.16,1,.3,1) 260ms both}
+@keyframes fxcArm{0%{transform:rotate(-180deg) scale(3);opacity:0}50%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes fxcRise{from{transform:translateY(105%)}to{transform:none}}
+
+@media (max-width:420px){.fxi-tag{display:none}}
+@media (prefers-reduced-motion:reduce){.fxi{display:none}.fxc *,.fxc::before,.fxc::after{animation:none!important}}

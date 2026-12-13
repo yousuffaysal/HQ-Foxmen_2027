@@ -37,6 +37,7 @@ export class FxRuntime {
   lastW = 0; lastA = 0; aA = 0; aB = 0;
   wf: { host: Element; api: any } | null = null; wfP = 0;
   mo: MutationObserver | null = null; moT: any;
+  introDone = false; dead = false;
 
   constructor(root: HTMLElement, opts: { isMenuOpen: () => boolean }) {
     this.root = root;
@@ -48,6 +49,7 @@ export class FxRuntime {
   start() {
     addEventListener("resize", this.onResize);
     addEventListener("scroll", this.revealPending, { passive: true });
+    addEventListener("fx:reveal", this.revealPending);
     addEventListener("pointermove", this.onMouse, { passive: true });
     this.revealTimer = setInterval(this.revealPending, 300);
     this.iconTimer = setInterval(() => {
@@ -71,11 +73,12 @@ export class FxRuntime {
   }
 
   destroy() {
+    this.dead = true; // timers queued by start() may still fire: a dead runtime must not claim elements
     cancelAnimationFrame(this.raf); clearInterval(this.revealTimer); clearInterval(this.iconTimer); clearTimeout(this.moT);
     if (this.wf && this.wf.api) this.wf.api.destroy();
     this.wf = null;
     this.mo?.disconnect();
-    removeEventListener("pointermove", this.onMouse); removeEventListener("scroll", this.revealPending); removeEventListener("resize", this.onResize);
+    removeEventListener("pointermove", this.onMouse); removeEventListener("scroll", this.revealPending); removeEventListener("fx:reveal", this.revealPending); removeEventListener("resize", this.onResize);
     if (this.lenis) this.lenis.destroy();
   }
 
@@ -87,7 +90,7 @@ export class FxRuntime {
   setScrollLock(on: boolean) { if (!this.lenis) return; if (on) this.lenis.stop(); else this.lenis.start(); }
 
   collect() {
-    const r = this.root; if (!r) return;
+    const r = this.root; if (!r || this.dead) return;
     const q = (s: string) => [...r.querySelectorAll<El>(s)];
     this.els = { speed: q("[data-speed]"), rot: q("[data-rot]"), mq: q("[data-marquee]"), hs: q("[data-hscroll]"), deck: r.querySelector("[data-deck]"), words: q("[data-words]"), scale: q("[data-scale]"), wf: r.querySelector("[data-wf]"), ccc: r.querySelector("[data-ccc]"), ascii: r.querySelector("[data-ascii]"), wave: r.querySelector("[data-wave]"), depth: q("[data-depth]"), nav: r.querySelector("[data-nav]"), prog: r.querySelector("[data-progress]") };
     this.layout(); this.dirty = true; this.navOn = undefined; this.navHidden = false;
@@ -115,6 +118,8 @@ export class FxRuntime {
 
   revealPending = () => {
     if (!this.pending || !this.pending.length) return;
+    // While the opening titles are up, hold reveals so the page animates in as the window lifts.
+    if (!this.introDone) { if (this.root.querySelector("[data-intro-hold]")) return; this.introDone = true; }
     const vh = innerHeight;
     this.pending = this.pending.filter(tg => {
       if (!tg.isConnected) return false;

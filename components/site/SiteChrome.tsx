@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { S } from "./style";
 import { FxRuntime } from "./runtime";
 import HeaderView from "./views/HeaderView";
+import IntroCurtain, { MarkArms } from "./IntroCurtain";
 import FooterView from "./views/FooterView";
 import { AI_TOOLS, CONTACT, LABELS, PAGES, SERVICES, pathOf, type SiteProject } from "@/lib/site/data";
 import ChatWidget from "./chat/ChatWidget";
@@ -73,6 +74,7 @@ export default function SiteChrome({ children, projects }: { children: ReactNode
     rt.current?.scrollTop();
     setTimeout(() => {
       rt.current?.collect();
+      c.dataset.phase = "out";
       const b = c.animate([{ transform: "translateY(0%)" }, { transform: "translateY(-100%)" }], { duration: 700, easing: EASE, fill: "forwards" });
       b.onfinish = () => { busy.current = false; c.style.visibility = "hidden"; b.cancel(); o.a.cancel(); };
     }, 140);
@@ -91,6 +93,7 @@ export default function SiteChrome({ children, projects }: { children: ReactNode
     busy.current = true;
     setNextLabel(label);
     c.style.visibility = "visible";
+    c.dataset.phase = "in";
     const a = c.animate([{ transform: "translateY(100%)" }, { transform: "translateY(0%)" }], { duration: 600, easing: EASE, fill: "forwards" });
     a.onfinish = () => {
       // If the route never resolves (network error), don't leave the curtain down.
@@ -152,12 +155,14 @@ export default function SiteChrome({ children, projects }: { children: ReactNode
     <SiteCtx.Provider value={ctx}>
       <div ref={rootRef} style={S("font-family:Inter,sans-serif;background:#F3EEE4;color:#1F1712;min-height:100vh;overflow-x:clip;")}>
         <div data-progress="1" style={S("position:fixed;left:0;top:0;height:3px;width:100%;background:#B86CF9;transform-origin:0 50%;transform:scaleX(0);z-index:60;")}></div>
-        <div ref={curtainRef} style={S("position:fixed;inset:0;z-index:90;background:#1F1712;transform:translateY(100%);visibility:hidden;display:flex;align-items:center;justify-content:center;pointer-events:none;")}>
-          <div style={S("display:flex;align-items:center;gap:20px;")}>
-            <img src="/assets/logo.png" alt="" style={S("width:clamp(48px,6vw,80px);height:auto;")} />
-            <div style={S("color:#F3EEE4;font-size:clamp(40px,7vw,96px);font-weight:800;letter-spacing:-0.062em;color:#F3EEE4;")}>{nextLabel}</div>
+        <div ref={curtainRef} className="fxc" style={S("position:fixed;inset:0;z-index:90;background:#1F1712;transform:translateY(100%);visibility:hidden;display:flex;align-items:center;justify-content:center;pointer-events:none;")}>
+          <div className="fxc-glow" />
+          <div style={S("position:relative;display:flex;align-items:center;gap:clamp(14px,1.8vw,24px);")}>
+            <span className="fxc-mark"><MarkArms className="fxc-arm" /></span>
+            <div className="fxc-label"><span>{nextLabel}</span></div>
           </div>
         </div>
+        <IntroCurtain />
         <HeaderView v={chromeV} />
         {children}
         <FooterView v={chromeV} />
