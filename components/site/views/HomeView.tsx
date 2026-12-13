@@ -10,6 +10,7 @@ import ShowcaseBox from "../home/ShowcaseBox";
 import WorkStack from "../home/WorkStack";
 import StoryBusiness from "../home/StoryBusiness";
 import StoryShop from "../home/StoryShop";
+import HeroCode from "../home/HeroCode";
 
 export default function HomeView({ v }: { v: any }) {
   return (
@@ -18,6 +19,7 @@ export default function HomeView({ v }: { v: any }) {
       {/* 01 Hero */}
       <section data-rover="wrap" style={S(`position:relative;padding:clamp(96px,12vh,124px) clamp(20px,4.5vw,64px) 0;background:${v.heroBg};`)}>
         <div style={S("max-width:1440px;margin:0 auto;position:relative;")}>
+          <HeroCode />
           {v.clutchHref ? (
             <>
             <a data-reveal="1" href={v.clutchHref} target="_blank" rel="noopener" aria-label="Foxmen Studio is verified on Clutch" style={S("display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;background:#1F1712;color:#F3EEE4;font-size:14px;font-weight:600;margin-bottom:clamp(24px,4vh,40px);vertical-align:top;")}>

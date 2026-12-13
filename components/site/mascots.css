@@ -32,6 +32,10 @@ article:hover .mx-price-fox{transform:translateY(-4px) rotate(1deg)}
 /* AI tools: the headset fox leans on the tool panel */
 .mx-tool-fox{position:absolute;right:-70px;top:0;z-index:2;width:170px;height:auto;pointer-events:none;transform:translateY(-80%);animation:mxtype 2.6s ease-in-out infinite}
 
+/* About: the strategy fox in "Our story", the drawing fox in "Built from one shape" */
+.mx-story-fox{display:block;width:clamp(200px,20vw,300px);height:auto;margin-top:clamp(12px,3vw,40px);transform-origin:50% 100%}
+.mx-draw-fox{display:block;width:clamp(180px,15vw,240px);height:auto;margin:0 auto -12px;align-self:flex-end}
+.mx-story-fox,.mx-draw-fox{pointer-events:none}
 @keyframes mxtilt{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
 @keyframes mxring{0%{opacity:0;transform:scale(.7)}30%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
 @keyframes mxfly{from{opacity:0;transform:translate(-60px,50px) rotate(-12deg) scale(.8)}to{opacity:1;transform:none}}
@@ -42,6 +46,8 @@ article:hover .mx-price-fox{transform:translateY(-4px) rotate(1deg)}
 @keyframes mxtype{0%,100%{transform:translateY(-80%) rotate(-1deg)}50%{transform:translateY(-82%) rotate(1deg)}}
 
 @media (max-width:1199px){.mx-walk{display:none}}
+@media (max-width:1099px){.mx-draw-fox{display:none}}
+@media (max-width:759px){.mx-story-fox{width:170px;margin-top:4px}}
 @media (max-width:1099px){.mx-tool-fox{display:none}}
 @media (max-width:759px){
   .mx-price{min-height:0;padding-right:120px!important}

@@ -235,6 +235,7 @@ export default function StoryShop() {
                 <p>{st.sum}</p>
               </header>
               <div className="ss-body">
+                <div className="ss-vis">
                 <div className="ss-stage">
                   {st.scenes.map(([f, t], j) => (
                     <img key={f} className={"ss-img" + (j === k ? " is-on" : "")} alt={j === k ? t : ""} aria-hidden={j !== k}
@@ -242,7 +243,6 @@ export default function StoryShop() {
                       srcSet={near[i] ? `/mascots/story-shop/${f}-sm.webp 640w, /mascots/story-shop/${f}.webp 1088w` : undefined}
                       sizes="(max-width: 1099px) 92vw, 54vw" decoding="async" draggable={false} />
                   ))}
-                  <div className={"ss-fxwrap" + (on ? " is-live" : "")}><FxCard fx={st.fx} /></div>
                   <div className="ss-seg" role="tablist" aria-label={`${st.name} scenes`}>
                     {st.scenes.map(([f, t], j) => (
                       <button key={f} type="button" role="tab" aria-selected={j === k} aria-label={t} onClick={() => pick(i, j)} className={j === k ? "is-on" : j < k ? "is-past" : ""}>
@@ -250,6 +250,8 @@ export default function StoryShop() {
                       </button>
                     ))}
                   </div>
+                </div>
+                <div className={"ss-fxwrap" + (on ? " is-live" : "")}><FxCard fx={st.fx} /></div>
                 </div>
                 <ol className="ss-list">
                   {st.scenes.map(([f, t, c], j) => (

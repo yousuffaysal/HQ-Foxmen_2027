@@ -107,6 +107,7 @@ export default function AboutView({ v }: { v: any }) {
               <div style={S("font-family:'JetBrains Mono',monospace;font-size:13px;color:#5E5249;")}>
                 {"01 / 04"}
               </div>
+              <img data-reveal="1" data-delay="150" className="mx-story-fox" src="/mascots/fox/04-strategy-sm.webp" alt="The Foxmen fox pointing at a rising growth chart" width={280} height={256} loading="lazy" decoding="async" />
             </div>
           </div>
           <div style={S("display:flex;flex-direction:column;gap:clamp(28px,3vw,40px);grid-column:span 2;min-width:0;")}>
@@ -215,6 +216,7 @@ export default function AboutView({ v }: { v: any }) {
               <br />
               {"one shape."}
             </h2>
+            <img data-reveal="1" data-delay="120" className="mx-draw-fox" src="/mascots/fox/06-design-sm.webp" alt="The Foxmen fox drawing with a giant pencil" width={240} height={256} loading="lazy" decoding="async" />
             <p data-reveal="1" style={S("margin:0;max-width:420px;font-size:17px;line-height:1.6;color:#5E5249;")}>
               {"Our mark is a single arm, rotated four times around one centre and drawn on a 60-unit grid."}
             </p>
