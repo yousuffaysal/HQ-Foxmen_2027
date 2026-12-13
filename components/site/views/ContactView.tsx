@@ -31,6 +31,16 @@ export default function ContactView({ v }: { v: any }) {
                 </div>
               </div>
             </h1>
+            <div data-reveal="1" data-delay="260" className="mx-call">
+              <div className="mx-call-art">
+                <svg className="mx-ring" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 14a16 16 0 0 1 16 16M30 6a24 24 0 0 1 24 24" /></svg>
+                <img src="/mascots/fox/03-contact-sm.webp" alt="The Foxmen fox answering a phone call" width={240} height={266} loading="lazy" decoding="async" />
+              </div>
+              <div className="mx-call-bubble">
+                <b>{"Hello, Foxmen here."}</b>
+                {"Tell us what you are building. We will reply with a clear plan and price."}
+              </div>
+            </div>
             <div data-reveal="1" style={S("display:flex;flex-direction:column;border-top:1px solid rgba(31,23,18,.14);")}>
               <div style={S("display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid rgba(31,23,18,.14);font-size:17px;")}>
                 <span style={S("color:#5E5249;")}>
@@ -152,10 +162,13 @@ export default function ContactView({ v }: { v: any }) {
             {v.sent ? (
               <>
               <div style={S("min-height:480px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px;")}>
-                <div style={S("width:72px;height:72px;border-radius:999px;background:#B86CF9;display:flex;align-items:center;justify-content:center;")}>
-                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1F1712" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M5 12l5 5L20 7"></path>
-                  </svg>
+                <div className="mx-sent">
+                  <img src="/mascots/paper/00-launch-sm.webp" alt="" width={220} height={204} decoding="async" aria-hidden="true" />
+                  <span className="mx-sent-ok">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1712" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M5 12l5 5L20 7"></path>
+                    </svg>
+                  </span>
                 </div>
                 <h2 style={S("margin:0;font-size:clamp(36px,4vw,56px);font-weight:800;letter-spacing:-0.058em;line-height:1;")}>
                   {"Thanks. We got your message."}

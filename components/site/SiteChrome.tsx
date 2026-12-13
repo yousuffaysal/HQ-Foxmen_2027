@@ -21,6 +21,7 @@ type Ctx = {
   mobile: boolean;
   narrow: boolean;
   scrollTop: () => void;
+  scrollTo: (y: number) => void;
 };
 
 const SiteCtx = createContext<Ctx | null>(null);
@@ -129,6 +130,7 @@ export default function SiteChrome({ children, projects }: { children: ReactNode
   const ctx: Ctx = {
     go, navigate, openProject, openTool, cur, setCur, pendingTool, mobile, narrow, projects,
     scrollTop: () => rt.current?.scrollTop(),
+    scrollTo: (y: number) => { if (rt.current) rt.current.scrollTo(y); else window.scrollTo({ top: y, behavior: "smooth" }); },
   };
 
   const navPage = pathname.startsWith("/work") ? "work" : pathname === "/" ? "home" : pathname.slice(1);

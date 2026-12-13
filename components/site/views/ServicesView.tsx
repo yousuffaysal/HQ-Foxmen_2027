@@ -68,7 +68,8 @@ export default function ServicesView({ v }: { v: any }) {
                   </Fragment>
                 ))}
               </ul>
-              <div style={S("background:#FAF7F1;border:1px solid rgba(31,23,18,.1);border-radius:24px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;")}>
+              <div className="mx-price" style={S("background:#FAF7F1;border:1px solid rgba(31,23,18,.1);border-radius:24px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;")}>
+                <img className="mx-price-fox" src={s.art.paperSm} alt="" width={180} height={180} loading="lazy" decoding="async" aria-hidden="true" />
                 <div>
                   <div style={S("font-size:13px;margin-bottom:4px;color:#5E5249;")}>
                     {s.from}

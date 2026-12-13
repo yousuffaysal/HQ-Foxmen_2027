@@ -8,6 +8,8 @@ import Btn from "../Btn";
 import ImageSlot from "../ImageSlot";
 import ShowcaseBox from "../home/ShowcaseBox";
 import WorkStack from "../home/WorkStack";
+import StoryBusiness from "../home/StoryBusiness";
+import StoryShop from "../home/StoryShop";
 
 export default function HomeView({ v }: { v: any }) {
   return (
@@ -154,8 +156,11 @@ export default function HomeView({ v }: { v: any }) {
               <Fragment key={s$i}>
               <article style={S(`position:sticky;top:${s.top};background:${s.bg};border-radius:24px;border:1px solid rgba(31,23,18,.1);padding:clamp(24px,4vw,56px);min-height:min(72vh,560px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(24px,4vw,64px);box-shadow:0 -12px 40px rgba(31,23,18,.06);`)} className="fx-svc">
                 <div style={S("display:flex;flex-direction:column;justify-content:space-between;gap:32px;")}>
-                  <div style={S("font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;")}>
-                    {s.n}{" / 06"}
+                  <div className="fx-svc-top">
+                    <div style={S("font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;")}>
+                      {s.n}{" / 06"}
+                    </div>
+                    <span className="fx-svc-ic" aria-hidden="true"><img src={s.art.glass} alt="" width={80} height={80} loading="lazy" decoding="async" /></span>
                   </div>
                   <div>
                     <h3 style={S("margin:0 0 16px;font-size:clamp(34px,4.6vw,68px);font-weight:800;letter-spacing:-0.058em;line-height:.95;")}>
@@ -196,6 +201,10 @@ export default function HomeView({ v }: { v: any }) {
           </div>
         </div>
       </section>
+      {/* 05b Client story: how a business came to us, what we built, how it paid off */}
+      <StoryBusiness />
+      {/* 05c Online store story: step by step, from orders in the inbox to a store that sells */}
+      <StoryShop />
       {/* 06 Industries */}
       <section style={S("padding:clamp(88px,10vw,140px) clamp(20px,4.5vw,64px);")}>
         <div style={S("max-width:1440px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px;")}>

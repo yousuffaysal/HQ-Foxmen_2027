@@ -27,6 +27,10 @@ export const SERVICES: Service[] = [
   { n: "06", title: "Monthly Care Plan", line: "We keep your product running after launch.", features: ["Hosting, backups and security updates", "Bug fixes and small content or design changes", "Chatbot monitoring and improvements", "Monthly performance check"], from: "From", bdt: "BDT 5,000 per month", usd: "USD 150 per month", nb: 5000, nu: 150 },
 ];
 
+// Mascot art per service, in SERVICES order: a small glass icon and a paper-cut fox illustration.
+const SERVICE_ART_FILES = ["01-business-websites", "02-ecommerce", "03-interactive-3d", "04-ai-assistant", "05-custom-software", "06-care-plans"];
+export const SERVICE_ART = SERVICE_ART_FILES.map(f => ({ glass: `/mascots/glass/${f}.webp`, paperSm: `/mascots/paper/${f}-sm.webp` }));
+
 export const CARD_BG = ["#FAF7F1", "#B86CF9", "#EAE3D6", "#FAF7F1", "#B86CF9", "#EAE3D6"];
 export const TINTS = ["#E4D2F7", "#EAE3D6", "#DDD6CA", "#EFE3F9", "#E6DED1", "#D9CFF0"];
 

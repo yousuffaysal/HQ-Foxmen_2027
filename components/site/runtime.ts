@@ -83,6 +83,7 @@ export class FxRuntime {
   onMouse = (e: PointerEvent) => { this.mx = e.clientX / innerWidth - 0.5; this.my = e.clientY / innerHeight - 0.5; };
 
   scrollTop() { if (this.lenis) this.lenis.scrollTo(0, { immediate: true, force: true }); window.scrollTo(0, 0); }
+  scrollTo(y: number) { if (this.lenis) this.lenis.scrollTo(y, { duration: 1.1 }); else window.scrollTo({ top: y, behavior: "smooth" }); }
   setScrollLock(on: boolean) { if (!this.lenis) return; if (on) this.lenis.stop(); else this.lenis.start(); }
 
   collect() {

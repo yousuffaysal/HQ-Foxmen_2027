@@ -35,6 +35,7 @@ export default function ToolsView({ v }: { v: any }) {
           {"Choose a tool, describe what you need and get a result in seconds."}
         </p>
         <div data-reveal="1" data-delay="220" style={S("width:100%;max-width:780px;margin-top:clamp(32px,5vw,56px);position:relative;")}>
+          <img className="mx-tool-fox" src="/mascots/paper/04-ai-assistant-sm.webp" alt="" width={180} height={155} decoding="async" aria-hidden="true" />
           <div style={S("margin:0 22px;padding:10px 14px 18px;border-radius:18px 18px 0 0;background:#1F1712;color:#F3EEE4;display:flex;align-items:center;gap:12px;")}>
             <span style={S("font-family:'JetBrains Mono',monospace;font-size:12px;color:#B86CF9;flex:none;")}>
               {v.curTool.num}

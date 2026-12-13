@@ -10,6 +10,7 @@ import "@fontsource/jetbrains-mono/500.css";
 import "./site.css";
 import "@/components/site/hover.css";
 import "@/components/site/home/home.css";
+import "@/components/site/mascots.css";
 import { constructMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = {

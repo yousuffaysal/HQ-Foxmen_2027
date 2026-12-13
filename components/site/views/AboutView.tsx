@@ -341,7 +341,10 @@ export default function AboutView({ v }: { v: any }) {
         </div>
       </section>
       <section style={S("padding:0 clamp(12px,2vw,24px) clamp(12px,2vw,24px);")}>
-        <div style={S("position:relative;border-radius:clamp(20px,2.4vw,32px);overflow:hidden;background:#B066FA url(/assets/brand/pattern.png) center/cover;padding:clamp(24px,5vw,72px);")}>
+        <div className="mx-walk-box" style={S("position:relative;border-radius:clamp(20px,2.4vw,32px);overflow:hidden;background:#B066FA url(/assets/brand/pattern.png) center/cover;padding:clamp(24px,5vw,72px);")}>
+          <div data-reveal="1" data-delay="200" className="mx-walk">
+            <img src="/mascots/fox/02-executive.webp" alt="The Foxmen fox walking to a meeting with a briefcase and a coffee" width={880} height={842} loading="lazy" decoding="async" />
+          </div>
           <div style={S("max-width:880px;background:#1F1712;color:#F3EEE4;border-radius:clamp(18px,2vw,28px);padding:clamp(32px,5vw,72px);display:flex;flex-direction:column;gap:28px;")}>
             <h2 style={S("margin:0;font-size:clamp(44px,6.6vw,112px);font-weight:800;letter-spacing:-0.07em;line-height:.9;")}>
               {"Wherever you are, "}

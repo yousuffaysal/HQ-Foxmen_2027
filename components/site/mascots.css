@@ -1,0 +1,57 @@
+/* Foxmen mascots placed around the site (services, contact, footer, about, AI tools).
+   Each one has a single job on its page and moves gently; all motion stops for reduced motion. */
+
+/* Services page: a paper-cut fox for each service, in the price card */
+.mx-price{position:relative;overflow:hidden;min-height:250px}
+.mx-price > :not(.mx-price-fox){position:relative;z-index:1}
+.mx-price-fox{position:absolute;right:-4px;bottom:-10px;width:clamp(120px,11vw,160px);height:auto;pointer-events:none;transform:translateY(6px) rotate(-3deg);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+article:hover .mx-price-fox{transform:translateY(-4px) rotate(1deg)}
+
+/* Contact page: the fox on the phone, with a speech bubble */
+.mx-call{display:flex;align-items:center;gap:clamp(14px,2vw,24px)}
+.mx-call-art{position:relative;width:clamp(120px,12vw,180px);flex:none}
+.mx-call-art img{display:block;width:100%;height:auto;transform-origin:50% 100%;animation:mxtilt 4s ease-in-out infinite}
+.mx-ring{position:absolute;right:-12%;top:-2%;width:36%;fill:none;stroke:#B86CF9;stroke-width:3.2;stroke-linecap:round;animation:mxring 1.6s ease-out infinite}
+.mx-call-bubble{position:relative;max-width:300px;padding:15px 18px;border-radius:18px 18px 18px 6px;background:#FAF7F1;box-shadow:inset 0 0 0 1px rgba(31,23,18,.1);font-size:15px;line-height:1.45;color:#5E5249}
+.mx-call-bubble::before{content:"";position:absolute;left:-7px;bottom:14px;width:14px;height:14px;background:#FAF7F1;box-shadow:-1px 1px 0 rgba(31,23,18,.1);transform:rotate(45deg)}
+.mx-call-bubble b{display:block;margin-bottom:3px;font-size:17px;font-weight:700;letter-spacing:-0.02em;color:#1F1712}
+.mx-sent{position:relative;width:clamp(170px,16vw,220px);margin-bottom:4px}
+.mx-sent img{display:block;width:100%;height:auto;animation:mxfly 1.1s cubic-bezier(.2,.7,.2,1) both,mxfloat 3.2s ease-in-out 1.1s infinite}
+.mx-sent-ok{position:absolute;left:-6px;bottom:4px;width:46px;height:46px;border-radius:999px;background:#B86CF9;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(184,108,249,.4);animation:mxpop .5s cubic-bezier(.3,1.6,.5,1) .7s both}
+
+/* Footer: the welcome fox waves from a purple porthole next to the contact button */
+.mx-foot{display:flex;align-items:flex-end;gap:clamp(14px,2vw,28px)}
+.mx-foot-fox{position:relative;display:block;width:clamp(104px,10vw,148px);aspect-ratio:4/5;flex:none;overflow:hidden;border-radius:0 0 999px 999px}
+.mx-foot-fox::before{content:"";position:absolute;left:0;right:0;bottom:0;aspect-ratio:1;border-radius:50%;background:#B86CF9}
+.mx-foot-fox img{position:absolute;left:50%;bottom:-6%;width:112%;height:auto;margin-left:-56%;transform-origin:50% 100%;animation:mxwave 3.4s ease-in-out infinite}
+
+/* About page: the fox with briefcase and coffee walks into "Wherever you are, let's build." */
+.mx-walk{position:absolute;right:2.5%;bottom:0;width:min(430px,calc(100% - 880px - 2 * clamp(24px,5vw,72px) - 24px));pointer-events:none}
+.mx-walk img{display:block;width:100%;height:auto;transform-origin:50% 100%;animation:mxstep 1.1s ease-in-out infinite}
+
+/* AI tools: the headset fox leans on the tool panel */
+.mx-tool-fox{position:absolute;right:-70px;top:0;z-index:2;width:170px;height:auto;pointer-events:none;transform:translateY(-80%);animation:mxtype 2.6s ease-in-out infinite}
+
+@keyframes mxtilt{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+@keyframes mxring{0%{opacity:0;transform:scale(.7)}30%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
+@keyframes mxfly{from{opacity:0;transform:translate(-60px,50px) rotate(-12deg) scale(.8)}to{opacity:1;transform:none}}
+@keyframes mxfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes mxpop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes mxwave{0%,100%{transform:rotate(0)}10%{transform:rotate(-4deg)}20%{transform:rotate(3deg)}30%{transform:rotate(-2deg)}40%{transform:rotate(0)}}
+@keyframes mxstep{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-6px) rotate(.6deg)}}
+@keyframes mxtype{0%,100%{transform:translateY(-80%) rotate(-1deg)}50%{transform:translateY(-82%) rotate(1deg)}}
+
+@media (max-width:1199px){.mx-walk{display:none}}
+@media (max-width:1099px){.mx-tool-fox{display:none}}
+@media (max-width:759px){
+  .mx-price{min-height:0;padding-right:120px!important}
+  .mx-price-fox{width:112px;bottom:-6px}
+  .mx-call-art{width:104px}
+  .mx-call-bubble{font-size:14px;padding:12px 14px}
+  .mx-call-bubble b{font-size:15.5px}
+  .mx-foot-fox{width:92px}
+}
+@media (prefers-reduced-motion:reduce){
+  .mx-call-art img,.mx-ring,.mx-sent img,.mx-sent-ok,.mx-foot-fox img,.mx-walk img,.mx-tool-fox{animation:none}
+  .mx-tool-fox{transform:translateY(-80%)}
+}

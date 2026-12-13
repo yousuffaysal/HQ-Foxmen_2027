@@ -18,7 +18,12 @@ export default function FooterView({ v }: { v: any }) {
             <br />
             {"in mind?"}
           </h2>
-          <Btn label="Contact us" variant="cream" href="/contact" onClick={v.go.contact} />
+          <div className="mx-foot">
+            <span className="mx-foot-fox" aria-hidden="true">
+              <img src="/mascots/fox/01-welcome-sm.webp" alt="" width={200} height={193} loading="lazy" decoding="async" />
+            </span>
+            <Btn label="Contact us" variant="cream" href="/contact" onClick={v.go.contact} />
+          </div>
         </div>
         <div style={S("display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:32px;padding:48px 0;")}>
           <div style={S("display:flex;flex-direction:column;gap:12px;")}>
