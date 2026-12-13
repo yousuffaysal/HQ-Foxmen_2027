@@ -269,8 +269,9 @@
   .fx-svc p{font-size:15px!important;line-height:1.45!important}
   .fx-svc li{padding:9px 0!important;font-size:14px!important}
   .fx-svc li:nth-child(n+3){display:none!important}
-  .fx-svc > div:last-child > div:last-child{gap:10px!important;flex-wrap:nowrap!important}
-  .fx-svc > div:last-child > div:last-child > div > div:last-child{font-size:22px!important;white-space:nowrap}
+  .fx-svc > div:last-child > div:last-child{gap:12px 10px!important;flex-wrap:wrap!important}
+  .fx-svc > div:last-child > div:last-child > div > div:last-child{font-size:22px!important}
+  .fx-per{display:block;font-size:14px;font-weight:600;letter-spacing:-.01em;margin-top:2px;opacity:.75}
   .fx-svc a{padding:5px 5px 5px 20px!important;gap:12px!important;font-size:15px!important}
   .fx-svc a > span:last-child{width:40px!important;height:40px!important}
 }

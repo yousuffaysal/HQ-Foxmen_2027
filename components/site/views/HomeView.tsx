@@ -183,7 +183,8 @@ export default function HomeView({ v }: { v: any }) {
                         {s.from}
                       </div>
                       <div style={S("font-size:clamp(24px,2.4vw,32px);font-weight:800;letter-spacing:-0.048em;")}>
-                        {s.price}
+                        {String(s.price).replace(/ per month$/, "")}
+                        {/ per month$/.test(s.price) && <span className="fx-per"> per month</span>}
                       </div>
                     </div>
                     <Btn label="Get started" variant="dark" href="/contact" onClick={v.go.contact} />
