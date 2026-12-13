@@ -6,6 +6,8 @@ import { Fragment } from "react";
 import { S } from "../style";
 import Btn from "../Btn";
 import ImageSlot from "../ImageSlot";
+import ShowcaseBox from "../home/ShowcaseBox";
+import WorkStack from "../home/WorkStack";
 
 export default function HomeView({ v }: { v: any }) {
   return (
@@ -90,51 +92,7 @@ export default function HomeView({ v }: { v: any }) {
           </div>
         </div>
       </section>
-      <section data-scale="1" style={S("padding:clamp(40px,6vh,64px) clamp(12px,2vw,24px) clamp(56px,8vw,96px);")}>
-        <div style={S("position:relative;background:#1F1712;border-radius:24px;overflow:hidden;height:clamp(380px,62vh,640px);transform-origin:50% 0%;will-change:transform;")}>
-          <pre data-wave="1" aria-hidden="true" style={S("position:absolute;inset:0;margin:0;padding:18px;font-family:'JetBrains Mono',monospace;font-size:clamp(9px,.9vw,13px);line-height:1.15;color:rgba(243,238,228,.28);overflow:hidden;white-space:pre;pointer-events:none;")}></pre>
-          <div style={S("position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(184,108,249,.28),rgba(31,23,18,0) 60%);pointer-events:none;")}></div>
-          <div data-tilt="1" style={S("position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;")}>
-            <div style={S("position:relative;width:min(760px,100%);height:100%;")}>
-              <div data-depth="18" style={S("position:absolute;left:0;top:14%;width:min(300px,78%);background:#F3EEE4;border-radius:24px;padding:18px;box-shadow:0 30px 60px rgba(0,0,0,.35);")}>
-                <div style={S("display:flex;align-items:center;gap:10px;margin-bottom:12px;")}>
-                  <img src="/assets/isaac.svg" alt="Isaac" style={S("width:30px;height:30px;border-radius:999px;display:block;flex:none;")} />
-                  <span style={S("font-size:14px;font-weight:600;")}>
-                    {"Store assistant"}
-                  </span>
-                  <span style={S("margin-left:auto;width:8px;height:8px;border-radius:999px;background:#3BA55C;")}></span>
-                </div>
-                <div style={S("background:#EAE3D6;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.4;")}>
-                  {"Yes, the Rose Kurti is in stock in size M. Add it to your cart?"}
-                </div>
-              </div>
-              <div data-depth="-26" style={S("position:absolute;right:0;top:6%;width:min(260px,70%);background:#B86CF9;border-radius:24px;padding:18px;box-shadow:0 30px 60px rgba(0,0,0,.35);")}>
-                <div style={S("font-size:13px;font-weight:600;margin-bottom:22px;")}>
-                  {"New order"}
-                </div>
-                <div style={S("font-size:30px;font-weight:700;letter-spacing:-0.04em;line-height:1;")}>
-                  {"BDT 2,450"}
-                </div>
-                <div style={S("font-size:13px;margin-top:6px;")}>
-                  {"Paid with bKash"}
-                </div>
-              </div>
-              <div data-depth="34" style={S("position:absolute;right:8%;bottom:10%;width:min(320px,82%);background:#FAF7F1;border-radius:24px;padding:16px 18px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;box-shadow:0 30px 60px rgba(0,0,0,.35);")}>
-                <div style={S("color:#5E5249;")}>
-                  {"~/foxmen $ npm run build"}
-                </div>
-                <div>
-                  {"Compiled successfully"}
-                </div>
-                <div style={S("display:flex;align-items:center;gap:8px;")}>
-                  <span style={S("width:8px;height:8px;border-radius:2px;background:#B86CF9;")}></span>
-                  {"Deployed to foxmen.studio"}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ShowcaseBox />
       {/* 02 Marquee */}
       <section style={S("padding:28px 0;border-top:1px solid rgba(31,23,18,.12);border-bottom:1px solid rgba(31,23,18,.12);overflow:hidden;")}>
         <div data-marquee="-1" style={S("display:flex;width:max-content;will-change:transform;")}>
@@ -168,7 +126,9 @@ export default function HomeView({ v }: { v: any }) {
           </div>
         </div>
       </section>
-      {/* 04 Services sticky stack */}
+      {/* 04 Selected work: big stacked project cards (before pricing) */}
+      <WorkStack items={v.work} total={v.projCount} onAll={v.go.work} />
+      {/* 05 Services sticky stack */}
       <section style={S("padding:clamp(88px,10vw,140px) clamp(20px,4.5vw,64px) clamp(40px,6vw,80px);")}>
         <div style={S("max-width:1440px;margin:0 auto;")}>
           <div style={S("display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(40px,6vw,72px);")}>
@@ -235,7 +195,7 @@ export default function HomeView({ v }: { v: any }) {
           </div>
         </div>
       </section>
-      {/* 05 Industries */}
+      {/* 06 Industries */}
       <section style={S("padding:clamp(88px,10vw,140px) clamp(20px,4.5vw,64px);")}>
         <div style={S("max-width:1440px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px;")}>
           <div>
@@ -265,117 +225,6 @@ export default function HomeView({ v }: { v: any }) {
               </div>
               </Fragment>
             ))}
-          </div>
-        </div>
-      </section>
-      {/* 06 Selected work: scroll-stacked deck */}
-      <section data-deck="1" style={S(`position:relative;height:${v.deckH};`)}>
-        <div style={S("position:sticky;top:0;height:100vh;overflow:hidden;padding:clamp(84px,11vh,110px) clamp(20px,4.5vw,64px) clamp(20px,3vh,36px);")}>
-          <div style={S(`max-width:1440px;height:100%;margin:0 auto;display:grid;grid-template-columns:${v.deckCols};gap:clamp(24px,4vw,64px);`)} className="fx-deck-grid">
-            <div style={S(`display:${v.deckSide};flex-direction:column;justify-content:space-between;gap:24px;min-height:0;`)} className="fx-deck-side">
-              <div>
-                <div style={S("display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5E5249;margin-bottom:18px;")}>
-                  <span style={S("width:8px;height:8px;border-radius:2px;background:#B86CF9;")}></span>
-                  {"Selected work"}
-                </div>
-                <div style={S("display:flex;align-items:flex-end;gap:10px;line-height:.8;")}>
-                  <div style={S("height:clamp(96px,11vw,170px);overflow:hidden;")} className="fx-deck-num">
-                    <div data-deckcount="1" style={S("display:flex;flex-direction:column;transition:transform .8s cubic-bezier(.76,0,.24,1);")}>
-                      {(v.featured || []).map((p: any, p$i: number) => (
-                        <Fragment key={p$i}>
-                        <span style={S("display:block;height:clamp(96px,11vw,170px);font-size:clamp(96px,11vw,170px);font-weight:800;letter-spacing:-0.075em;line-height:1;")}>
-                          {p.num}
-                        </span>
-                        </Fragment>
-                      ))}
-                    </div>
-                  </div>
-                  <span style={S("font-family:'JetBrains Mono',monospace;font-size:14px;padding-bottom:14px;")}>
-                    {"/ "}{v.featCount}
-                  </span>
-                </div>
-              </div>
-              <div style={S("display:flex;flex-direction:column;border-top:1px solid rgba(31,23,18,.14);")}>
-                {(v.featured || []).map((p: any, p$i: number) => (
-                  <Fragment key={p$i}>
-                  <a href="/work" onClick={p.open} data-deckname="1" style={S("display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(31,23,18,.14);opacity:.35;transition:opacity .4s ease, padding .5s cubic-bezier(.2,.7,.2,1);")}>
-                    <span style={S("font-size:clamp(20px,1.8vw,26px);font-weight:800;letter-spacing:-0.042em;")}>
-                      {p.name}
-                    </span>
-                    <span style={S("font-size:13px;color:#5E5249;text-align:right;")}>
-                      {p.tagLine}
-                    </span>
-                  </a>
-                  </Fragment>
-                ))}
-              </div>
-              <div style={S("display:flex;align-items:center;gap:16px;flex-wrap:wrap;")}>
-                <Btn label={`All ${v.projCount} projects`} variant="dark" href="/work" onClick={v.go.work} />
-                <div style={S("width:120px;height:4px;border-radius:999px;background:rgba(31,23,18,.12);overflow:hidden;")}>
-                  <div data-deckbar="1" style={S("height:100%;width:100%;background:#B86CF9;transform-origin:0 50%;transform:scaleX(0);")}></div>
-                </div>
-              </div>
-            </div>
-            <div style={S("position:relative;min-height:0;perspective:1600px;")} className="fx-deck-stage">
-              {(v.featured || []).map((p: any, p$i: number) => (
-                <Fragment key={p$i}>
-                <a href="/work" onClick={p.open} data-deckcard="1" style={S(`position:absolute;inset:0;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;background:${p.tint};box-shadow:0 30px 70px rgba(31,23,18,.18);transform-origin:50% 0%;will-change:transform;transform:translateY(115%) rotate(4deg);`)}>
-                  <div style={S("position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(31,23,18,.06) 0 1px,transparent 1px 16px);pointer-events:none;")}></div>
-                  <div style={S("position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:clamp(16px,2vw,24px);")}>
-                    <div style={S("display:flex;flex-wrap:wrap;gap:6px;")}>
-                      {(p.tags || []).map((tg: any, tg$i: number) => (
-                        <Fragment key={tg$i}>
-                        <span style={S("font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;background:#F3EEE4;")}>
-                          {tg}
-                        </span>
-                        </Fragment>
-                      ))}
-                      {p.latest ? (
-                        <>
-                        <span style={S("font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;background:#1F1712;color:#F3EEE4;")}>
-                          {"Latest project"}
-                        </span>
-                        </>
-                      ) : null}
-                    </div>
-                    <span style={S("width:52px;height:52px;border-radius:999px;background:#1F1712;color:#F3EEE4;display:flex;align-items:center;justify-content:center;flex:none;")}>
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M7 17L17 7M9 7h8v8"></path>
-                      </svg>
-                    </span>
-                  </div>
-                  <div style={S("position:relative;flex:1;display:flex;align-items:center;justify-content:center;padding:0 clamp(16px,3vw,40px);min-height:0;container-type:size;")}>
-                    <div style={S("width:min(78%,640px,calc((100cqh - 48px) * 1.6));border-radius:14px;background:#FAF7F1;box-shadow:0 20px 50px rgba(31,23,18,.16);overflow:hidden;display:flex;flex-direction:column;")}>
-                      <div style={S("display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid rgba(31,23,18,.08);")}>
-                        <span style={S("width:8px;height:8px;border-radius:999px;background:#1F1712;opacity:.25;")}></span>
-                        <span style={S("width:8px;height:8px;border-radius:999px;background:#1F1712;opacity:.25;")}></span>
-                        <span style={S("width:8px;height:8px;border-radius:999px;background:#1F1712;opacity:.25;")}></span>
-                        <span style={S("margin-left:10px;font-family:'JetBrains Mono',monospace;font-size:11px;padding:4px 10px;border-radius:999px;background:#F3EEE4;")} className="fx-deck-url">
-                          {p.urlShow}
-                        </span>
-                      </div>
-                      <div style={S("flex:none;aspect-ratio:16/10;position:relative;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,rgba(31,23,18,.05) 0 1px,transparent 1px 10px);font-family:'JetBrains Mono',monospace;font-size:12px;color:#5E5249;")}>
-                        {p.shotText}
-                        {p.heroImage ? (
-                          <>
-                          <img src={p.heroImage} alt={p.name} loading="lazy" decoding="async" style={S("position:absolute;inset:0;width:100%;height:100%;object-fit:cover;")} />
-                          </>
-                        ) : null}
-                      </div>
-                    </div>
-                  </div>
-                  <div style={S("position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;padding:clamp(16px,2vw,24px);")}>
-                    <div style={S("font-size:clamp(40px,6vw,96px);font-weight:800;letter-spacing:-0.068em;line-height:.85;")}>
-                      {p.name}
-                    </div>
-                    <div style={S("font-size:15px;font-weight:500;max-width:280px;text-align:right;")}>
-                      {p.type}
-                    </div>
-                  </div>
-                </a>
-                </Fragment>
-              ))}
-            </div>
           </div>
         </div>
       </section>

@@ -1,21 +1,24 @@
 "use client";
-import { useState, type FormEvent } from "react";
+import { useCallback, useState, type FormEvent } from "react";
 import { S } from "../style";
 import { call, card, field, label, Pill, Toggle } from "./ui";
+import ScreenshotManager from "./ScreenshotManager";
+import { WorkCard } from "../home/WorkStack";
 import { PROJECT_TAGS, TINTS, slug as toSlug, type SiteProject } from "@/lib/site/data";
 
 type Draft = {
   id?: number; name: string; slug: string; slugTouched: boolean; type: string; url: string; desc: string;
-  features: string; tags: string[]; latest: boolean; visible: boolean; heroImage: string; imageA: string; imageB: string; gallery: string[];
+  // Every screenshot in display order; the first is the cover. Saved as heroImage, imageA, imageB and gallery.
+  features: string; tags: string[]; latest: boolean; visible: boolean; shots: string[];
 };
 
-const blank: Draft = { name: "", slug: "", slugTouched: false, type: "", url: "", desc: "", features: "", tags: [], latest: false, visible: true, heroImage: "", imageA: "", imageB: "", gallery: [] };
-const toDraft = (p: SiteProject): Draft => ({ id: p.id, name: p.name, slug: p.slug, slugTouched: true, type: p.type, url: p.url, desc: p.desc, features: p.features.join("\n"), tags: p.tags, latest: !!p.latest, visible: p.visible, heroImage: p.heroImage, imageA: p.imageA, imageB: p.imageB, gallery: p.gallery });
+const blank: Draft = { name: "", slug: "", slugTouched: false, type: "", url: "", desc: "", features: "", tags: [], latest: false, visible: true, shots: [] };
+const toDraft = (p: SiteProject): Draft => ({ id: p.id, name: p.name, slug: p.slug, slugTouched: true, type: p.type, url: p.url, desc: p.desc, features: p.features.join("\n"), tags: p.tags, latest: !!p.latest, visible: p.visible, shots: [p.heroImage, p.imageA, p.imageB, ...p.gallery].filter(Boolean) });
 
 export default function ProjectsPanel({ items, setItems, onError }: { items: SiteProject[]; setItems: (p: SiteProject[]) => void; onError: (m: string) => void }) {
   const [draft, setDraft] = useState<Draft | null>(null);
   const [saving, setSaving] = useState(false);
-  const [uploading, setUploading] = useState("");
+  const [uploading, setUploading] = useState(false);
 
   const fail = (e: unknown) => { if ((e as Error).message !== "auth") onError((e as Error).message); };
 
@@ -38,7 +41,8 @@ export default function ProjectsPanel({ items, setItems, onError }: { items: Sit
     if (!draft || saving) return;
     setSaving(true);
     const oldSlug = draft.id ? items.find(x => x.id === draft.id)?.slug : undefined;
-    const body = { ...draft, oldSlug, features: draft.features.split("\n").map(s => s.trim()).filter(Boolean) };
+    const { shots, ...rest } = draft;
+    const body = { ...rest, oldSlug, features: draft.features.split("\n").map(s => s.trim()).filter(Boolean), heroImage: shots[0] ?? "", imageA: shots[1] ?? "", imageB: shots[2] ?? "", gallery: shots.slice(3) };
     try {
       if (draft.id) {
         const p = await call<SiteProject>("/api/site/admin/projects", "PUT", body);
@@ -57,25 +61,14 @@ export default function ProjectsPanel({ items, setItems, onError }: { items: Sit
     try { await call("/api/site/admin/projects", "DELETE", { id: draft.id, slug: draft.slug }); setItems(items.filter(x => x.id !== draft.id)); setDraft(null); } catch (e) { fail(e); }
   };
 
-  // "gallery" appends to the extra screenshots; the named slots are replaced.
-  const upload = async (key: "heroImage" | "imageA" | "imageB" | "gallery", file: File) => {
-    setUploading(key);
-    try {
-      const fd = new FormData(); fd.append("file", file);
-      const r = await fetch("/api/upload", { method: "POST", body: fd });
-      const d = await r.json().catch(() => ({}));
-      if (!r.ok || !d.url) throw new Error(d.error ? "Upload failed: " + String(d.error).slice(0, 120) : "Upload failed");
-      setDraft(dr => (!dr ? dr : key === "gallery" ? { ...dr, gallery: [...dr.gallery, d.url] } : { ...dr, [key]: d.url }));
-    } catch (e) { fail(e); }
-    setUploading("");
-  };
+  const updateShots = useCallback((fn: (prev: string[]) => string[]) => setDraft(d => (d ? { ...d, shots: fn(d.shots) } : d)), []);
 
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setDraft(d => (d ? { ...d, [k]: v } : d));
 
   return (
     <>
       <div style={S("display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;")}>
-        <div style={S("font-size:15px;color:#5E5249;")}>{items.filter(p => p.visible).length} of {items.length} projects shown on the site. The first six appear on the home page.</div>
+        <div style={S("font-size:15px;color:#5E5249;")}>{items.filter(p => p.visible).length} of {items.length} projects shown on the site. The first six visible ones appear as big cards on the home page.</div>
         <Pill onClick={() => setDraft({ ...blank })}>+ Add project</Pill>
       </div>
       <div style={S(card + "padding:8px 24px;")}>
@@ -120,6 +113,8 @@ export default function ProjectsPanel({ items, setItems, onError }: { items: Sit
                 <input maxLength={200} value={draft.url} placeholder="example.com" onChange={e => set("url", e.target.value)} style={S(field)} /></label>
             </div>
 
+            <ScreenshotManager shots={draft.shots} update={updateShots} onError={onError} onBusy={setUploading} />
+
             <label style={S("display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;")}>Overview (one or two sentences)
               <textarea rows={3} maxLength={600} value={draft.desc} onChange={e => set("desc", e.target.value)} style={S(field + "resize:vertical;")} /></label>
             <label style={S("display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;")}>What we built (one per line)
@@ -134,37 +129,13 @@ export default function ProjectsPanel({ items, setItems, onError }: { items: Sit
               </div>
             </div>
 
-            <div>
-              <div style={S("font-size:14px;font-weight:600;margin-bottom:10px;")}>Screenshots (16:10, e.g. a 1440×900 browser capture; the cover also shows on the home and work pages)</div>
-              <div style={S("display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;")}>
-                {([["heroImage", "Cover"], ["imageA", "Screenshot 2"], ["imageB", "Screenshot 3"]] as const).map(([k, l]) => (
-                  <div key={k} style={S("display:flex;flex-direction:column;gap:8px;")}>
-                    <div style={S(label)}>{l}</div>
-                    <div style={S(`aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:${draft[k] ? `center/cover no-repeat url("${draft[k]}")` : "repeating-linear-gradient(135deg,rgba(31,23,18,.06) 0 1px,transparent 1px 10px),#EAE3D6"};`)}></div>
-                    <div style={S("display:flex;gap:6px;")}>
-                      <label style={S("flex:1;text-align:center;cursor:pointer;padding:9px 12px;border-radius:999px;font-size:13px;font-weight:600;background:#1F1712;color:#F3EEE4;")}>
-                        {uploading === k ? "Uploading..." : draft[k] ? "Replace" : "Upload"}
-                        <input type="file" accept="image/png,image/jpeg,image/webp" hidden onChange={e => { const f = e.target.files?.[0]; if (f) upload(k, f); e.target.value = ""; }} />
-                      </label>
-                      {draft[k] ? <button type="button" onClick={() => set(k, "")} style={S("border:none;cursor:pointer;padding:9px 12px;border-radius:999px;font-size:13px;font-weight:600;background:#EAE3D6;")}>Remove</button> : null}
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <div style={S(label + "margin:16px 0 8px;")}>More screenshots (shown after screenshot 3)</div>
-              <div style={S("display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:12px;")}>
-                {draft.gallery.map((src, i) => (
-                  <div key={src + i} style={S("display:flex;flex-direction:column;gap:8px;")}>
-                    <div style={S(`aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:center/cover no-repeat url("${src}");`)}></div>
-                    <button type="button" onClick={() => set("gallery", draft.gallery.filter((_, j) => j !== i))} style={S("border:none;cursor:pointer;padding:9px 12px;border-radius:999px;font-size:13px;font-weight:600;background:#EAE3D6;")}>Remove</button>
-                  </div>
-                ))}
-                {draft.gallery.length < 12 ? (
-                  <label style={S("aspect-ratio:16/10;border-radius:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;font-weight:600;box-shadow:inset 0 0 0 1px rgba(31,23,18,.18);")}>
-                    {uploading === "gallery" ? "Uploading..." : "+ Add screenshot"}
-                    <input type="file" accept="image/png,image/jpeg,image/webp" hidden onChange={e => { const f = e.target.files?.[0]; if (f) upload("gallery", f); e.target.value = ""; }} />
-                  </label>
-                ) : null}
+            <div className="fx-admin-preview">
+              <div style={S(label + "margin-bottom:10px;")}>Home page preview</div>
+              <div style={S("border-radius:20px;background:#F3EEE4;padding:14px;overflow:hidden;")}>
+                <div className="wk-cq fx-admin-preview-card">
+                  <WorkCard p={{ slug: draft.slug || "new", name: draft.name || "Project name", type: draft.type, url: draft.url, desc: draft.desc, tags: draft.tags, latest: draft.latest, shots: draft.shots }}
+                    i={Math.max(0, draft.id ? items.findIndex(x => x.id === draft.id) : items.length)} count={Math.min(6, Math.max(1, items.filter(p => p.visible).length))} />
+                </div>
               </div>
             </div>
 
@@ -180,7 +151,7 @@ export default function ProjectsPanel({ items, setItems, onError }: { items: Sit
               </div>
               <div style={S("display:flex;gap:8px;")}>
                 <Pill dark={false} onClick={() => setDraft(null)}>Cancel</Pill>
-                <Pill type="submit" disabled={saving || !!uploading}>{saving ? "Saving..." : draft.id ? "Save changes" : "Add project"}</Pill>
+                <Pill type="submit" disabled={saving || uploading}>{saving ? "Saving..." : draft.id ? "Save changes" : "Add project"}</Pill>
               </div>
             </div>
           </form>

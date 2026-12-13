@@ -48,6 +48,15 @@ const shots = (slug: string, n: number) => Array.from({ length: n }, (_, i) => `
 export const thumbOf = (src: string) => src.replace(/^(\/projects\/[\w-]+\/\d+)\.webp$/, "$1-sm.webp");
 export const screenshotsOf = (p: Pick<SiteProject, "imageA" | "imageB" | "gallery">) => [p.imageA, p.imageB, ...p.gallery].filter(Boolean);
 
+// Responsive <img> sources for a screenshot: bundled files use their half-size twin plus the full file;
+// Cloudinary uploads get resized, auto-format copies. Anything else is served as is.
+export function imgSet(src: string): { src: string; srcSet?: string } {
+  if (/^\/projects\/[\w-]+\/\d+\.webp$/.test(src)) return { src: thumbOf(src), srcSet: `${thumbOf(src)} 1200w, ${src} 2400w` };
+  const m = src.match(/^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(.+)$/);
+  if (m) { const at = (w: number) => `${m[1]}f_auto,q_auto,c_limit,w_${w}/${m[2]}`; return { src: at(1200), srcSet: `${at(1200)} 1200w, ${at(2400)} 2400w` }; }
+  return { src };
+}
+
 export const PROJECT_TAGS = ["E-commerce", "AI", "Websites", "Platforms", "3D"];
 
 // Initial content, used to seed the site_projects table and as a fallback if the DB is down.
