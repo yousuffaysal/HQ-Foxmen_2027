@@ -152,7 +152,7 @@ export default function HomeView({ v }: { v: any }) {
           <div style={S("display:flex;flex-direction:column;gap:24px;")}>
             {(v.services || []).map((s: any, s$i: number) => (
               <Fragment key={s$i}>
-              <article style={S(`position:sticky;top:${s.top};background:${s.bg};border-radius:24px;border:1px solid rgba(31,23,18,.1);padding:clamp(24px,4vw,56px);min-height:min(72vh,560px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(24px,4vw,64px);box-shadow:0 -12px 40px rgba(31,23,18,.06);`)}>
+              <article style={S(`position:sticky;top:${s.top};background:${s.bg};border-radius:24px;border:1px solid rgba(31,23,18,.1);padding:clamp(24px,4vw,56px);min-height:min(72vh,560px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(24px,4vw,64px);box-shadow:0 -12px 40px rgba(31,23,18,.06);`)} className="fx-svc">
                 <div style={S("display:flex;flex-direction:column;justify-content:space-between;gap:32px;")}>
                   <div style={S("font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;")}>
                     {s.n}{" / 06"}
